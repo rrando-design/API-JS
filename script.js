@@ -3,14 +3,14 @@ const pokemonDiv = document.getElementById("pokemon");
 
 boton.addEventListener("click", async () => {
 
-    try{
+    
     const nombrePokemon = document.getElementById("PonerPokemon").value.toLowerCase();
 
     const respuesta = await fetch(
         `https://pokeapi.co/api/v2/pokemon/${nombrePokemon}`
     );
   
-
+    try{
     if(!respuesta.ok){
     trow new error("pokemon no encontrado");
     }
