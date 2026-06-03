@@ -12,7 +12,7 @@ boton.addEventListener("click", async () => {
   
     try{
     if(!respuesta.ok){
-    trow new error("pokemon no encontrado");
+    throw new Error("pokemon no encontrado");
     }
 
 
@@ -21,5 +21,12 @@ boton.addEventListener("click", async () => {
     pokemonDiv.innerHTML = `
         <h2>${data.name}</h2>
         <img src="${data.sprites.front_default}">
-    `;}
+    `;} catch (error) {
+        pokemonDiv.innerHTML = `
+            <p>${error.message}</p>
+        `;
+
+        console.error(error);
+    }
+    }
 });
