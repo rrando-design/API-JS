@@ -21,11 +21,5 @@ boton.addEventListener("click", async () => {
     pokemonDiv.innerHTML = `
         <h2>${data.name}</h2>
         <img src="${data.sprites.front_default}">
-    `;}catch (error) {
-        mostrarMensaje(error.message);
-    }
-
-    function mostrarMensaje(texto){
-    mensaje.innerHTML = `<p class="error">❌ ${texto}</p>`;`
-    }
+    `;}
 });
